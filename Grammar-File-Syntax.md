@@ -11,6 +11,8 @@ Special configurations:
 - `inherits_from` - the class your generated parser inherits from, change this if you want to add custom functionality to the Parser class, default: `Parser`
 - `disable_left_recursion` - set this to any non-empty value to disable left recursion handling and memoization caches, if your grammar isn't left recursive **at all** then this will increase performance.
 
+By default, the generated parser will handle left recursion on any rule that references itself directly or indirectly, this can cause significant memory usage as the function results have to be cached.
+
 ### Parse Rules
 A parse rule consists of a name, return type, and set of statements
 `rule_name[return_type] <statements>`
@@ -57,7 +59,7 @@ The `A` token is assigned to `x`, you can refer to x in your action, in this cas
 
 *Note: x is of type `Token` as A is a token*
 
-This grammar definition recognises the basic methematical operations
+This grammar definition recognises the basic methematical operations.
 ```
 start[int]
     :  e=expr EOF  { e };
