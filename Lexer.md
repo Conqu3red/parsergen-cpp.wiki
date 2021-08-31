@@ -25,15 +25,15 @@ When Lexing fails because it found a character or sequence of characters that co
 See how to use the example Lexer below:
 ```c++
 int main(){
-    MyLexer my_lexer;
-    my_lexer.setText("123 abc 7");
-    my_lexer.Lex(); // will throw a LexError if it fails
-    // my_lexer.tokens holds a vector of the resulting tokens
-    std::cout << my_lexer.tokens[0].type; // NUMBER
-    std::cout << my_lexer.tokens[1].type; // SPACE
-    std::cout << my_lexer.tokens[2].type; // ID
-    std::cout << my_lexer.tokens[3].type; // SPACE
-    std::cout << my_lexer.tokens[4].type; // NUMBER
+    std::unique_ptr<Lexer> my_lexer = std::make_unique<MyLexer>(); // required for giving to the TokenStream later
+    my_lexer->setText("123 abc 7");
+    my_lexer->Lex(); // will throw a LexError if it fails
+    // my_lexer->tokens holds a vector of the resulting tokens
+    std::cout << my_lexer->tokens[0].type; // NUMBER
+    std::cout << my_lexer->tokens[1].type; // SPACE
+    std::cout << my_lexer->tokens[2].type; // ID
+    std::cout << my_lexer->tokens[3].type; // SPACE
+    std::cout << my_lexer->tokens[4].type; // NUMBER
 }
 ```
 #### Modifiers
@@ -64,7 +64,8 @@ The `TokenStream` class provides the interface between a Lexer and a Parser, it 
 
 int main(){
     // continue from the main function above
-    auto token_stream = std::make_shared<TokenStream>(std::make_shared<MyLexer>(my_lexer));
+    auto token_stream = std::make_unique<TokenStream>(std::move(my_lexer));
+    // the lexer has been "moved" out of the my_lexer unique_ptr, you can't use that variable to interact with it anymore
     // this token stream is then able to be used in the creation of a Parser instance.
 }
 ```
