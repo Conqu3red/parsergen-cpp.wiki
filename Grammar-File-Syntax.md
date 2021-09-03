@@ -9,9 +9,7 @@ Special configurations:
 - `footer` - code that is placed at the end of the generated source file.
 - `class_name` - the name of the generated parser class, default: `CustomParser`
 - `inherits_from` - the class your generated parser inherits from, change this if you want to add custom functionality to the Parser class, default: `Parser`
-- `disable_left_recursion` - set this to any non-empty value to disable left recursion handling and memoization caches, if your grammar isn't left recursive **at all** then this will increase performance.
-
-By default, the generated parser will handle left recursion on any rule that references itself directly or indirectly, this can cause significant memory usage as the function results have to be cached.
+- `disable_left_recursion` - set this to any non-empty value to disable left recursion handling and memoization caches.
 
 ### Parse Rules
 A parse rule consists of a name, return type, and set of statements
