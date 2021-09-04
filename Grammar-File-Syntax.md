@@ -57,7 +57,7 @@ The `A` token is assigned to `x`, you can refer to x in your action, in this cas
 
 *Note: x is of type `Token` as A is a token*
 
-This grammar definition recognises the basic methematical operations.
+This grammar definition recognises the basic mathematical operations.
 ```
 start[int]
     :  e=expr EOF  { e };
@@ -80,4 +80,4 @@ item[int]
     :  n=INT { std::stoi(n.value) };
     :  LPAREN e=expr RPAREN { e };
 ```
-All token definitions are in `examples/test/test_lexer.gram` and the entire grammar file in `examples/test/test.gram`. Using this grammar it is possible to input simple mathematical expressions like `2 * (3 + 4)`.
+All token definitions are in `examples/calc/calc_lexer.hpp` and the entire grammar file in `examples/calc/calc.gram`. Using this grammar it is possible to input simple mathematical expressions like `2 * (3 + 4)`.
