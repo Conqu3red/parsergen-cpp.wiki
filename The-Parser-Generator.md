@@ -37,3 +37,7 @@ int main(){
     return 0;
 }
 ```
+This can also be done using the command-line tool `parsergen-cpp` as follows:
+```
+parsegen-cpp examples/calc/calc.gram -o examples/calc/calc.hpp
+```
